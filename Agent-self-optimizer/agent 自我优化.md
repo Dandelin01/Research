@@ -1,9 +1,25 @@
 # agent 自我优化
 
 - [https://microsoft.github.io/Trace/](https://microsoft.github.io/Trace/)
-- [https://github.com/EvoAgentX/EvoAgentX](https://github.com/EvoAgentX/EvoAgentX)
+- [https://github.com/EvoAgentX/EvoAgentX
+- [https://arxiv.org/abs/2410.10762](https://github.com/EvoAgentX/EvoAgentX)
+- https://arxiv.org/abs/2406.07496
 
-这两个都是既有代码、又有论文，你可以都深入地探索下。关键可以看下 agent 自我优化核心算法 以及在里面怎么实现的。我应该会在 12月中旬回杭州，到时候如果你还有兴趣的话，我们可以约着再聊下。
+
+
+**主要看了这几篇篇论文， Trace, EvoAgentX, AFlow， TextGrad**
+
+**Trace** : 提出 **OPTO (Optimization with Trace Oracle)** 框架，将 Agent 优化建模为图优化问题。开发了 **OptoPrime** 优化器，利用 LLM 对 **“最小执行子图”** 进行一次性全局优化。
+
+**EvoAgentX**: 主要是集成了各种算法， 创新点较少，提出了一个 **多智能体自动化生成与进化平台**。通过集成多种优化算法（如 TextGrad, AFlow），实现从 Prompt 到工作流结构的全方位进化。
+
+**AFlow** : 提出将 Agent 工作流视为 **代码搜索空间**，利用 **MCTS (蒙特卡洛树搜索)** 算法，配合 LLM 扩展和经验反向传播，**从零自动生成**最优工作流结构。 将 MCTS 运用到 智能体构建中
+
+**TextGrad** : 提出 **“文本梯度” (Textual Gradients)** 概念。将 AI 系统视为计算图，通过反向传播自然语言反馈，对每个组件（Prompt/变量）进行微调。相比于 trace ， 每个节点都需要迭代， 实验需要消耗更多的 API
+
+
+
+
 
 # Trace
 
@@ -115,7 +131,7 @@ Related Works:
 ◦ **操作**：它会自动修改 Agent 的 Prompt（比如让指令更清晰），或者调整工具配置。 
 
 - **Workflow Optimizer (工作流优化器)**：
-    
+  
     ◦ **目标**：让团队协作更顺畅。
     
      ◦ **算法**：使用 **AFlow** 和 **SEW**。 ◦ **操作**：它会自动重构图结构。比如，发现任务太难，就在中间插入一个“Reviewer Agent”节点；或者发现两个任务没依赖，就改成并行执行。 
@@ -128,6 +144,8 @@ Related Works:
 ◦ **状态**：目前还在开发中，旨在优化信息的留存和检索策略（RAG）。
 
 **5. 评估层 (Evaluation Layer)**  进行 Task Evaluation , 对workflow 进行打分分析， 然后给进化层数据， 方便迭代更新
+
+
 
 # AFlow
 
@@ -162,7 +180,7 @@ $$W^* = \mathop{\arg\max}\limits_{W \in \mathcal{S}} G(W, T)$$
 • **核心创新：引入 "Operators" (算子)**。
     ◦ 算子是预定义好的、通过验证有效的“节点组合积木”。
     ◦ 例如：**Ensemble (集成)**、**Review & Revise (审查与修正)**。
- 
+
 
 # AFlow：Agent 工作流
 
@@ -174,7 +192,7 @@ $$W^* = \mathop{\arg\max}\limits_{W \in \mathcal{S}} G(W, T)$$
 
 ![image.png](agent%20%E8%87%AA%E6%88%91%E4%BC%98%E5%8C%96/image%201.png)
 
-使用  **Monte Carlo Tree Search MCTS 进行搜索**
+使用  **Monte Carlo Tree Search MCTS 进行搜索**  (主要创新点)
 
 找到最优的 workflow 
 
